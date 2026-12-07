@@ -1,0 +1,41 @@
+# Qualinaut: what to test in this project and what to produce.
+# Written by Qualinaut 0.5.9.25.
+# Values can use environment variables: ${NAME} or ${NAME:-default}.
+version: 1  # the layout of this file; `qlt migrate` upgrades it
+name: "payroll-swing"
+
+# No runnable target yet: this is a Java Swing app. Qualinaut's desktop driver is Appium's
+# Windows driver (WinAppDriver, UI Automation): it starts an .exe, and Swing draws its
+# controls itself without exposing them to UI Automation (only through the Java Access
+# Bridge), so the explorer would see an empty window. Until Java desktop is supported,
+# Qualinaut reads the code only (`qlt run code`). The target it would be:
+targets: []
+#  - id: app
+#    platform: desktop
+#    app: "target/payroll-swing.jar"  # built by `mvn -B -DskipTests package` (JDK 8+)
+#    build: "mvn -B -DskipTests package"
+#    # Data: H2 at ~/.payroll-swing (or -Dpayroll.home=<folder>), seeded on first start.
+
+sources:
+  repos: ["."]  # source code: routes, guards, data access
+  docs: []  # specifications: md, txt, html, pdf, docx, OpenAPI
+  chats: []  # chat exports (Slack folders, JSON, text)
+
+oracle:
+  type: requirements  # requirements | recorded_snapshot | live_reference
+
+policy: intended  # intended | strict (pin observed behavior, bug for bug)
+
+pipeline:
+  goals: [code.graph, code.map, app.interactions]  # the `code` flow: no running app (see targets)
+  agents: {}  # which agents run; their options: qlt.settings.yaml
+    # ui-explorer: {}  # once the app can be driven
+    # test-generator: {}
+    # vision-analyzer: {}  # needs qualinaut[vision] and ANTHROPIC_API_KEY
+  gates: []  # artifact kinds to approve before the pipeline continues
+
+# Own flows for `qlt run <name>`, next to the built-in discover/requirements/tests/code:
+flows: {}
+#  smoke:
+#    goals: [test.results]
+#    agents: {test-validator: {markers: smoke}}

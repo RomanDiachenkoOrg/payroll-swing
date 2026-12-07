@@ -19,3 +19,7 @@ Thumbs.db
 *.log
 *.mv.db
 *.trace.db
+
+# qualinaut: local state and secrets
+.qlt/
+.env
